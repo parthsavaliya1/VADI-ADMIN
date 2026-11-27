@@ -24,6 +24,7 @@ export default function EditCategoryClient({
     sortOrder: 0,
     showOnHome: true,
     isActive: true,
+    comingSoon: false,
   });
 
   /* ================= FETCH CATEGORY ================= */
@@ -42,6 +43,7 @@ export default function EditCategoryClient({
           sortOrder: category.sortOrder || 0,
           showOnHome: category.showOnHome ?? true,
           isActive: category.isActive ?? true,
+          comingSoon: category.comingSoon ?? false,
         });
       }
     } catch (error) {
@@ -251,6 +253,20 @@ export default function EditCategoryClient({
                 />
                 <div>
                   <div className="font-medium text-sm">Active</div>
+                </div>
+              </label>
+
+              <label className="flex items-center gap-3 p-4 bg-muted/30 rounded-lg cursor-pointer">
+                <input
+                  type="checkbox"
+                  name="comingSoon"
+                  checked={formData.comingSoon}
+                  onChange={handleChange}
+                  className="w-4 h-4 rounded"
+                />
+                <div>
+                  <div className="font-medium text-sm">Coming soon</div>
+                  <div className="text-xs text-muted-foreground">Show a coming soon message when customers select this category</div>
                 </div>
               </label>
 

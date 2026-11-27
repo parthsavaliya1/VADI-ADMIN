@@ -21,6 +21,7 @@ type Category = {
   image?: string;
   sortOrder: number;
   showOnHome: boolean;
+  comingSoon?: boolean;
   isActive: boolean;
   approvalStatus?: string;
   createdAt: string;
@@ -186,6 +187,7 @@ export default function CategoriesClient() {
                 <TableHead>Products</TableHead>
                 <TableHead>Sort Order</TableHead>
                 <TableHead>Home</TableHead>
+                <TableHead>Coming Soon</TableHead>
                 <TableHead>Approval</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
@@ -196,14 +198,14 @@ export default function CategoriesClient() {
               {loading ? (
                 [...Array(5)].map((_, i) => (
                   <TableRow key={i}>
-                    <TableCell colSpan={7}>
+                    <TableCell colSpan={8}>
                       <div className="h-16 bg-muted animate-pulse rounded w-full" />
                     </TableCell>
                   </TableRow>
                 ))
               ) : categories.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={7} className="text-center py-10">
+                  <TableCell colSpan={8} className="text-center py-10">
                     No categories found
                   </TableCell>
                 </TableRow>
@@ -232,6 +234,8 @@ export default function CategoriesClient() {
                     <TableCell>{category.sortOrder}</TableCell>
 
                     <TableCell>{category.showOnHome ? "Yes" : "No"}</TableCell>
+
+                    <TableCell>{category.comingSoon ? "Yes" : "No"}</TableCell>
 
                     <TableCell>
                       <span className="capitalize text-xs">{category.approvalStatus || "approved"}</span>
